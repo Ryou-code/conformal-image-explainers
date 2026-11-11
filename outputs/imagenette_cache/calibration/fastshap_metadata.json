@@ -1,0 +1,8 @@
+{
+  "method": "FastSHAP",
+  "checkpoint": "C:\\Users\\qihan\\Documents\\conformal prediction\\outputs\\imagenette_fastshap\\best.pt",
+  "players": "14x14 fixed grid",
+  "upsampling": "nearest",
+  "normalization": "additive efficiency normalization",
+  "baseline": 0.0
+}

@@ -1,0 +1,50 @@
+# Values explicitly stated in arXiv:2509.21209.  Unknown values are kept null
+# rather than silently guessed.
+model:
+  architecture: resnet50
+  image_size: null
+  pretrained: null
+  optimizer: null
+  learning_rate: null
+  batch_size: null
+  epochs: null
+  early_stopping: true
+  normalization: per_dataset_train_mean_std
+
+calibration:
+  confidence_levels: [0.99, 0.95, 0.90, 0.85]
+  candidate_percentiles: [99, 98, 97, 96, 95, 94, 93, 92, 91, 90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78, 77, 76, 75, 74, 73, 72, 71, 70, 69, 68, 67, 66, 65, 64, 63, 62, 61, 60, 59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 49, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+  baseline_normalized_value: 0.0
+  methods: [pixelwise, superpixel, scaled, summed]
+  quantile_mode: paper_percentile
+  summed_order: descending_signed_attribution
+  summed_accumulation: signed
+  summed_include_crossing: false
+  appendix_rho_pixels: 100
+  # The main text instead describes rho as a proportion; no numeric value given.
+  text_rho_proportion: null
+
+slic:
+  n_segments: 50
+  compactness: 10
+  sigma: 1
+  start_label: 1
+
+explainers:
+  - KernelSHAP
+  - FastSHAP
+  - GradientSHAP
+  - Saliency
+  - InputXGradient
+
+datasets:
+  animals10: {classes: 10, total: 26179, train: 19895, val: 1048, test: 3900, calibration: 1336}
+  cards: {classes: 53, total: 8154, train: 6099, val: 265, test: 265, calibration: 1525}
+  dogs_vs_cats: {classes: 2, total: 37500, train: 23500, val: 1500, test: 9312, calibration: 3188}
+  imagenette: {classes: 10, total: 13394, train: 8522, val: 947, test: 1001, calibration: 2924}
+  flowers102: {classes: 102, total: 8189, train: 1020, val: 1020, test: 4581, calibration: 1568}
+  oxford_iiit_pet: {classes: 37, total: 7349, train: 3312, val: 368, test: 2733, calibration: 936}
+
+reporting:
+  fidelity: masked_prediction_equals_full_image_prediction
+  efficiency: fraction_of_pixels_in_sufficient_explanation

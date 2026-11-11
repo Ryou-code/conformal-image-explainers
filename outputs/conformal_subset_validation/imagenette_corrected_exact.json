@@ -1,0 +1,114 @@
+[
+  {
+    "method": "pixelwise",
+    "confidence": 0.85,
+    "threshold": 0.00531005859375,
+    "fidelity": 0.8471528471528471,
+    "mean_region_size": 0.09212216355073499
+  },
+  {
+    "method": "pixelwise",
+    "confidence": 0.9,
+    "threshold": 0.00439453125,
+    "fidelity": 0.8921078921078921,
+    "mean_region_size": 0.1235499194682868
+  },
+  {
+    "method": "pixelwise",
+    "confidence": 0.95,
+    "threshold": 0.00323486328125,
+    "fidelity": 0.9400599400599401,
+    "mean_region_size": 0.17819425472486697
+  },
+  {
+    "method": "pixelwise",
+    "confidence": 0.99,
+    "threshold": 0.00079345703125,
+    "fidelity": 0.984015984015984,
+    "mean_region_size": 0.425803788048686
+  },
+  {
+    "method": "superpixel",
+    "confidence": 0.85,
+    "threshold": 0.00592041015625,
+    "fidelity": 0.8591408591408591,
+    "mean_region_size": 0.20885854419814878
+  },
+  {
+    "method": "superpixel",
+    "confidence": 0.9,
+    "threshold": 0.005035400390625,
+    "fidelity": 0.9120879120879121,
+    "mean_region_size": 0.2574392484110277
+  },
+  {
+    "method": "superpixel",
+    "confidence": 0.95,
+    "threshold": 0.0037994384765625,
+    "fidelity": 0.9500499500499501,
+    "mean_region_size": 0.34769310329339026
+  },
+  {
+    "method": "superpixel",
+    "confidence": 0.99,
+    "threshold": 0.001220703125,
+    "fidelity": 0.989010989010989,
+    "mean_region_size": 0.6455072948416379
+  },
+  {
+    "method": "scaled",
+    "confidence": 0.85,
+    "threshold": 2.6043150424957275,
+    "fidelity": 0.8681318681318682,
+    "mean_region_size": 0.11065741895222124
+  },
+  {
+    "method": "scaled",
+    "confidence": 0.9,
+    "threshold": 2.431828022003174,
+    "fidelity": 0.9000999000999002,
+    "mean_region_size": 0.12809326754240657
+  },
+  {
+    "method": "scaled",
+    "confidence": 0.95,
+    "threshold": 2.141482353210449,
+    "fidelity": 0.935064935064935,
+    "mean_region_size": 0.1616917242515138
+  },
+  {
+    "method": "scaled",
+    "confidence": 0.99,
+    "threshold": 1.1139850616455078,
+    "fidelity": 0.988011988011988,
+    "mean_region_size": 0.3341552420793492
+  },
+  {
+    "method": "summed",
+    "confidence": 0.85,
+    "threshold": 16.09375,
+    "fidelity": 0.8761238761238761,
+    "mean_region_size": 0.08081053194254724
+  },
+  {
+    "method": "summed",
+    "confidence": 0.9,
+    "threshold": 18.734375,
+    "fidelity": 0.9170829170829171,
+    "mean_region_size": 0.09738850116720014
+  },
+  {
+    "method": "summed",
+    "confidence": 0.95,
+    "threshold": 24.03125,
+    "fidelity": 0.9600399600399601,
+    "mean_region_size": 0.13058746499036678
+  },
+  {
+    "method": "summed",
+    "confidence": 0.99,
+    "threshold": 34.2421875,
+    "fidelity": 0.984015984015984,
+    "mean_region_size": 0.20347212975162593
+  }
+]

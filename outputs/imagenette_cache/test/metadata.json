@@ -1,0 +1,32 @@
+{
+  "split": "test",
+  "size": 1001,
+  "accuracy": 0.996003996003996,
+  "checkpoint": "C:\\Users\\qihan\\Documents\\conformal prediction\\outputs\\imagenette_resnet50\\best.pt",
+  "methods": [
+    "saliency",
+    "input_x_gradient",
+    "gradient_shap"
+  ],
+  "gradient_shap_samples": 16,
+  "gradient_shap_noise": 0.09,
+  "slic": {
+    "n_segments": 50,
+    "compactness": 10,
+    "sigma": 1,
+    "start_label": 1
+  },
+  "normalization_mean": [
+    0.46526068449020386,
+    0.45443034172058105,
+    0.42572951316833496
+  ],
+  "normalization_std": [
+    0.276328980922699,
+    0.27185556292533875,
+    0.29274293780326843
+  ],
+  "channel_reduction": "sum",
+  "target": "model_argmax",
+  "seed": 2025
+}

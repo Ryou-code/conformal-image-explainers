@@ -1,0 +1,57 @@
+{
+  "design": "The predictor, data split, masking baseline, confidence, and conformal implementation are fixed. Only gradient target and RGB channel reduction are changed.",
+  "source": "outputs\\gradient_reduction_screen.json",
+  "calibration_size": 512,
+  "test_size": 256,
+  "confidence": 0.95,
+  "summary": {
+    "saliency": {
+      "pixelwise": {
+        "variant_count": 6,
+        "fidelity_min": 0.94140625,
+        "fidelity_max": 0.96484375,
+        "fidelity_range": 0.0234375,
+        "mean_region_size_min": 0.71815638639489,
+        "mean_region_size_max": 0.7353939134247449,
+        "mean_region_size_range": 0.017237527029854927,
+        "smallest_subset_variant": "saliency_logit_l2",
+        "largest_subset_variant": "saliency_prob_abssum"
+      },
+      "scaled": {
+        "variant_count": 6,
+        "fidelity_min": 0.97265625,
+        "fidelity_max": 0.98046875,
+        "fidelity_range": 0.0078125,
+        "mean_region_size_min": 0.47246450307417887,
+        "mean_region_size_max": 0.49205772244200413,
+        "mean_region_size_range": 0.019593219367825265,
+        "smallest_subset_variant": "saliency_logit_maxabs",
+        "largest_subset_variant": "saliency_prob_abssum"
+      }
+    },
+    "ixg": {
+      "pixelwise": {
+        "variant_count": 8,
+        "fidelity_min": 0.95703125,
+        "fidelity_max": 0.9765625,
+        "fidelity_range": 0.01953125,
+        "mean_region_size_min": 0.6078512230697943,
+        "mean_region_size_max": 0.9769002953354193,
+        "mean_region_size_range": 0.369049072265625,
+        "smallest_subset_variant": "ixg_logit_abssum",
+        "largest_subset_variant": "ixg_prob_signedsum"
+      },
+      "scaled": {
+        "variant_count": 8,
+        "fidelity_min": 0.97265625,
+        "fidelity_max": 0.98828125,
+        "fidelity_range": 0.015625,
+        "mean_region_size_min": 0.4678734759895169,
+        "mean_region_size_max": 0.5861923062071509,
+        "mean_region_size_range": 0.11831883021763401,
+        "smallest_subset_variant": "ixg_logit_l2",
+        "largest_subset_variant": "input_x_gradient"
+      }
+    }
+  }
+}

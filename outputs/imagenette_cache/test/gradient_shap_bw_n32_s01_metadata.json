@@ -1,0 +1,10 @@
+{
+  "method": "captum.GradientShap",
+  "n_samples": 32,
+  "stdev": 0.1,
+  "baseline": "black_white",
+  "target": "cached model argmax",
+  "channel_reduction": "sum",
+  "seed": 2025,
+  "captum_version": "0.9.0"
+}

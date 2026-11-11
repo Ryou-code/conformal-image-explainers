@@ -1,0 +1,34 @@
+{
+  "data_root": "C:\\Users\\qihan\\Documents\\conformal prediction\\data",
+  "split_file": "C:\\Users\\qihan\\Documents\\conformal prediction\\outputs\\imagenette_split.json",
+  "output_dir": "outputs\\imagenette_resnet50_stretch_nosmooth",
+  "stats_file": "outputs\\imagenette_stats_stretch.json",
+  "epochs": 12,
+  "batch_size": 128,
+  "workers": 2,
+  "lr": 0.05,
+  "weight_decay": 0.0001,
+  "warmup_epochs": 2,
+  "patience": 4,
+  "seed": 2025,
+  "image_size": 224,
+  "resize_mode": "stretch",
+  "resume": false,
+  "weights": "imagenet",
+  "imagenet_version": "v2",
+  "label_smoothing": 0.0,
+  "log_every": 20,
+  "normalization_mean": [
+    0.46250592464493206,
+    0.4579623527894668,
+    0.43024280474297977
+  ],
+  "normalization_std": [
+    0.28063691897176846,
+    0.2771088291648346,
+    0.2997490335042561
+  ],
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "torch": "2.9.0+cu128",
+  "split_seed": 2025
+}

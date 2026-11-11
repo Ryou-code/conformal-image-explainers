@@ -1,0 +1,8 @@
+{
+  "method": "FastSHAP",
+  "checkpoint": "outputs\\imagenette_fastshap_b64_s4\\best.pt",
+  "players": "14x14 fixed grid",
+  "upsampling": "nearest",
+  "normalization": "additive efficiency normalization",
+  "baseline": 0.0
+}

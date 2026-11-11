@@ -1,0 +1,7 @@
+{
+  "completed": 1001,
+  "size": 1001,
+  "n_samples": 200,
+  "perturbations_per_eval": 64,
+  "seconds_this_run": 193.381609916687
+}

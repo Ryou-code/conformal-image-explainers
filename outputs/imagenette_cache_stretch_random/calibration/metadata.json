@@ -1,0 +1,32 @@
+{
+  "split": "calibration",
+  "size": 2924,
+  "accuracy": 0.7346101231190151,
+  "checkpoint": "outputs\\imagenette_resnet50_stretch_random\\best.pt",
+  "methods": [
+    "saliency",
+    "input_x_gradient"
+  ],
+  "gradient_shap_samples": 16,
+  "gradient_shap_noise": 0.09,
+  "resize_mode": "stretch",
+  "slic": {
+    "n_segments": 50,
+    "compactness": 10,
+    "sigma": 1,
+    "start_label": 1
+  },
+  "normalization_mean": [
+    0.46250593662261963,
+    0.45796236395835876,
+    0.4302428066730499
+  ],
+  "normalization_std": [
+    0.28063690662384033,
+    0.2771088182926178,
+    0.2997490465641022
+  ],
+  "channel_reduction": "sum",
+  "target": "model_argmax",
+  "seed": 2025
+}

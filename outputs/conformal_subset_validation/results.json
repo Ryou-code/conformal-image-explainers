@@ -1,0 +1,61 @@
+{
+  "method": "stable-suffix conformal subset calibration",
+  "simulation": [
+    {
+      "alpha": 0.15,
+      "target_coverage": 0.85,
+      "calibration_size": 150,
+      "candidate_count": 100,
+      "trials": 20000,
+      "empirical_coverage": 0.86085,
+      "normal_95ci_low": 0.8560532573279152,
+      "normal_95ci_high": 0.8656467426720849,
+      "mean_selected_candidate": 85.9661
+    },
+    {
+      "alpha": 0.1,
+      "target_coverage": 0.9,
+      "calibration_size": 150,
+      "candidate_count": 100,
+      "trials": 20000,
+      "empirical_coverage": 0.9069,
+      "normal_95ci_low": 0.902872870318552,
+      "normal_95ci_high": 0.9109271296814481,
+      "mean_selected_candidate": 90.58075
+    },
+    {
+      "alpha": 0.05,
+      "target_coverage": 0.95,
+      "calibration_size": 150,
+      "candidate_count": 100,
+      "trials": 20000,
+      "empirical_coverage": 0.9588,
+      "normal_95ci_low": 0.956045430755127,
+      "normal_95ci_high": 0.9615545692448729,
+      "mean_selected_candidate": 95.86645
+    },
+    {
+      "alpha": 0.01,
+      "target_coverage": 0.99,
+      "calibration_size": 150,
+      "candidate_count": 100,
+      "trials": 20000,
+      "empirical_coverage": 0.9971,
+      "normal_95ci_low": 0.9963547372227194,
+      "normal_95ci_high": 0.9978452627772806,
+      "mean_selected_candidate": 99.7154
+    }
+  ],
+  "nonmonotone_path": {
+    "path": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "first_match_candidate": 1,
+    "stable_suffix_candidate": 3.0,
+    "expected_stable_suffix_candidate": 3,
+    "passed": true
+  }
+}

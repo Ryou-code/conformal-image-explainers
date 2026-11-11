@@ -1,0 +1,85 @@
+{
+  "design": "Masks are generated once from the reference model's cached attributions and calibration scores, then evaluated unchanged under four predictors trained on the same stretched inputs.",
+  "confidence": 0.95,
+  "method": "scaled",
+  "mask_mean_region_size": {
+    "FastSHAP": 0.16109305235580745,
+    "GradientSHAP": 0.3477516584181125,
+    "Saliency": 0.35384708563120554,
+    "InputXGradient": 0.42787006122066706
+  },
+  "models": [
+    {
+      "predictor": "reference_smoothed_v2",
+      "checkpoint": "outputs\\imagenette_resnet50_stretch\\best.pt",
+      "full_accuracy": 0.997002997002997,
+      "full_prediction_agreement_with_reference": 1.0,
+      "fixed_mask_fidelity": {
+        "FastSHAP": 0.935064935064935,
+        "GradientSHAP": 0.9470529470529471,
+        "Saliency": 0.942057942057942,
+        "InputXGradient": 0.939060939060939
+      },
+      "fidelity_delta_from_reference": {
+        "FastSHAP": 0.0,
+        "GradientSHAP": 0.0,
+        "Saliency": 0.0,
+        "InputXGradient": 0.0
+      }
+    },
+    {
+      "predictor": "no_label_smoothing_v2",
+      "checkpoint": "outputs\\imagenette_resnet50_stretch_nosmooth\\best.pt",
+      "full_accuracy": 0.9920079920079921,
+      "full_prediction_agreement_with_reference": 0.995004995004995,
+      "fixed_mask_fidelity": {
+        "FastSHAP": 0.8911088911088911,
+        "GradientSHAP": 0.9120879120879121,
+        "Saliency": 0.8961038961038961,
+        "InputXGradient": 0.906093906093906
+      },
+      "fidelity_delta_from_reference": {
+        "FastSHAP": -0.04395604395604391,
+        "GradientSHAP": -0.034965034965035,
+        "Saliency": -0.04595404595404595,
+        "InputXGradient": -0.03296703296703296
+      }
+    },
+    {
+      "predictor": "smoothed_v1",
+      "checkpoint": "outputs\\imagenette_resnet50_stretch_v1\\best.pt",
+      "full_accuracy": 0.985014985014985,
+      "full_prediction_agreement_with_reference": 0.988011988011988,
+      "fixed_mask_fidelity": {
+        "FastSHAP": 0.7162837162837162,
+        "GradientSHAP": 0.7422577422577422,
+        "Saliency": 0.7372627372627373,
+        "InputXGradient": 0.7532467532467533
+      },
+      "fidelity_delta_from_reference": {
+        "FastSHAP": -0.2187812187812188,
+        "GradientSHAP": -0.20479520479520485,
+        "Saliency": -0.20479520479520474,
+        "InputXGradient": -0.18581418581418574
+      }
+    },
+    {
+      "predictor": "random_initialization",
+      "checkpoint": "outputs\\imagenette_resnet50_stretch_random\\best.pt",
+      "full_accuracy": 0.7522477522477522,
+      "full_prediction_agreement_with_reference": 0.7542457542457542,
+      "fixed_mask_fidelity": {
+        "FastSHAP": 0.3516483516483517,
+        "GradientSHAP": 0.47652347652347654,
+        "Saliency": 0.4515484515484515,
+        "InputXGradient": 0.4985014985014985
+      },
+      "fidelity_delta_from_reference": {
+        "FastSHAP": -0.5834165834165834,
+        "GradientSHAP": -0.47052947052947053,
+        "Saliency": -0.4905094905094905,
+        "InputXGradient": -0.4405594405594405
+      }
+    }
+  ]
+}

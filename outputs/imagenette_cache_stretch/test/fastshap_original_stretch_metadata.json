@@ -1,0 +1,9 @@
+{
+  "method": "FastSHAP",
+  "checkpoint": "outputs\\imagenette_fastshap_original_stretch\\best.pt",
+  "architecture": "ResNet50 truncated at conv4_block3_2_conv",
+  "link": "logit",
+  "normalization": null,
+  "players": "14x14 fixed grid",
+  "upsample_mode": "nearest"
+}

@@ -1,0 +1,440 @@
+{
+  "conformal_subset_validity": {
+    "verdict": "supported_for_corrected_exact_mode",
+    "unit_tests_passed": 14,
+    "monte_carlo": [
+      {
+        "alpha": 0.15,
+        "target_coverage": 0.85,
+        "calibration_size": 150,
+        "candidate_count": 100,
+        "trials": 20000,
+        "empirical_coverage": 0.86085,
+        "normal_95ci_low": 0.8560532573279152,
+        "normal_95ci_high": 0.8656467426720849,
+        "mean_selected_candidate": 85.9661
+      },
+      {
+        "alpha": 0.1,
+        "target_coverage": 0.9,
+        "calibration_size": 150,
+        "candidate_count": 100,
+        "trials": 20000,
+        "empirical_coverage": 0.9069,
+        "normal_95ci_low": 0.902872870318552,
+        "normal_95ci_high": 0.9109271296814481,
+        "mean_selected_candidate": 90.58075
+      },
+      {
+        "alpha": 0.05,
+        "target_coverage": 0.95,
+        "calibration_size": 150,
+        "candidate_count": 100,
+        "trials": 20000,
+        "empirical_coverage": 0.9588,
+        "normal_95ci_low": 0.956045430755127,
+        "normal_95ci_high": 0.9615545692448729,
+        "mean_selected_candidate": 95.86645
+      },
+      {
+        "alpha": 0.01,
+        "target_coverage": 0.99,
+        "calibration_size": 150,
+        "candidate_count": 100,
+        "trials": 20000,
+        "empirical_coverage": 0.9971,
+        "normal_95ci_low": 0.9963547372227194,
+        "normal_95ci_high": 0.9978452627772806,
+        "mean_selected_candidate": 99.7154
+      }
+    ],
+    "nonmonotone_stable_suffix": {
+      "path": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "first_match_candidate": 1,
+      "stable_suffix_candidate": 3.0,
+      "expected_stable_suffix_candidate": 3,
+      "passed": true
+    },
+    "imagenette_corrected_exact": [
+      {
+        "method": "pixelwise",
+        "confidence": 0.85,
+        "threshold": 0.00531005859375,
+        "fidelity": 0.8471528471528471,
+        "mean_region_size": 0.09212216355073499,
+        "fidelity_minus_target": -0.0028471528471528673,
+        "wilson_95ci": [
+          0.8235367767058086,
+          0.8681145243549753
+        ],
+        "target_inside_wilson_95ci": true
+      },
+      {
+        "method": "pixelwise",
+        "confidence": 0.9,
+        "threshold": 0.00439453125,
+        "fidelity": 0.8921078921078921,
+        "mean_region_size": 0.1235499194682868,
+        "fidelity_minus_target": -0.007892107892107925,
+        "wilson_95ci": [
+          0.8713675972301842,
+          0.9098500593636509
+        ],
+        "target_inside_wilson_95ci": true
+      },
+      {
+        "method": "pixelwise",
+        "confidence": 0.95,
+        "threshold": 0.00323486328125,
+        "fidelity": 0.9400599400599401,
+        "mean_region_size": 0.17819425472486697,
+        "fidelity_minus_target": -0.009940059940059864,
+        "wilson_95ci": [
+          0.9236042292100969,
+          0.9531508732856596
+        ],
+        "target_inside_wilson_95ci": true
+      },
+      {
+        "method": "pixelwise",
+        "confidence": 0.99,
+        "threshold": 0.00079345703125,
+        "fidelity": 0.984015984015984,
+        "mean_region_size": 0.425803788048686,
+        "fidelity_minus_target": -0.005984015984015989,
+        "wilson_95ci": [
+          0.974193364824477,
+          0.9901377297480406
+        ],
+        "target_inside_wilson_95ci": true
+      },
+      {
+        "method": "superpixel",
+        "confidence": 0.85,
+        "threshold": 0.00592041015625,
+        "fidelity": 0.8591408591408591,
+        "mean_region_size": 0.20885854419814878,
+        "fidelity_minus_target": 0.009140859140859159,
+        "wilson_95ci": [
+          0.8362144712652403,
+          0.879321191271024
+        ],
+        "target_inside_wilson_95ci": true
+      },
+      {
+        "method": "superpixel",
+        "confidence": 0.9,
+        "threshold": 0.005035400390625,
+        "fidelity": 0.9120879120879121,
+        "mean_region_size": 0.2574392484110277,
+        "fidelity_minus_target": 0.012087912087912045,
+        "wilson_95ci": [
+          0.8929331856000745,
+          0.9280917401195611
+        ],
+        "target_inside_wilson_95ci": true
+      },
+      {
+        "method": "superpixel",
+        "confidence": 0.95,
+        "threshold": 0.0037994384765625,
+        "fidelity": 0.9500499500499501,
+        "mean_region_size": 0.34769310329339026,
+        "fidelity_minus_target": 4.995004995012042e-05,
+        "wilson_95ci": [
+          0.9347505134573079,
+          0.9619082236013489
+        ],
+        "target_inside_wilson_95ci": true
+      },
+      {
+        "method": "superpixel",
+        "confidence": 0.99,
+        "threshold": 0.001220703125,
+        "fidelity": 0.989010989010989,
+        "mean_region_size": 0.6455072948416379,
+        "fidelity_minus_target": -0.000989010989010941,
+        "wilson_95ci": [
+          0.9804298642182635,
+          0.9938530476357043
+        ],
+        "target_inside_wilson_95ci": true
+      },
+      {
+        "method": "scaled",
+        "confidence": 0.85,
+        "threshold": 2.6043150424957275,
+        "fidelity": 0.8681318681318682,
+        "mean_region_size": 0.11065741895222124,
+        "fidelity_minus_target": 0.01813186813186818,
+        "wilson_95ci": [
+          0.8457567765209073,
+          0.8876921571219674
+        ],
+        "target_inside_wilson_95ci": true
+      },
+      {
+        "method": "scaled",
+        "confidence": 0.9,
+        "threshold": 2.431828022003174,
+        "fidelity": 0.9000999000999002,
+        "mean_region_size": 0.12809326754240657,
+        "fidelity_minus_target": 9.990009990012982e-05,
+        "wilson_95ci": [
+          0.879966189487638,
+          0.9171743747565175
+        ],
+        "target_inside_wilson_95ci": true
+      },
+      {
+        "method": "scaled",
+        "confidence": 0.95,
+        "threshold": 2.141482353210449,
+        "fidelity": 0.935064935064935,
+        "mean_region_size": 0.1616917242515138,
+        "fidelity_minus_target": -0.014935064935064912,
+        "wilson_95ci": [
+          0.9180752324478326,
+          0.9487280527664738
+        ],
+        "target_inside_wilson_95ci": false
+      },
+      {
+        "method": "scaled",
+        "confidence": 0.99,
+        "threshold": 1.1139850616455078,
+        "fidelity": 0.988011988011988,
+        "mean_region_size": 0.3341552420793492,
+        "fidelity_minus_target": -0.0019880119880120173,
+        "wilson_95ci": [
+          0.9791632438590278,
+          0.9931293045386499
+        ],
+        "target_inside_wilson_95ci": true
+      },
+      {
+        "method": "summed",
+        "confidence": 0.85,
+        "threshold": 16.09375,
+        "fidelity": 0.8761238761238761,
+        "mean_region_size": 0.08081053194254724,
+        "fidelity_minus_target": 0.026123876123876122,
+        "wilson_95ci": [
+          0.8542655665885138,
+          0.8951062747046808
+        ],
+        "target_inside_wilson_95ci": false
+      },
+      {
+        "method": "summed",
+        "confidence": 0.9,
+        "threshold": 18.734375,
+        "fidelity": 0.9170829170829171,
+        "mean_region_size": 0.09738850116720014,
+        "fidelity_minus_target": 0.017082917082917093,
+        "wilson_95ci": [
+          0.8983636121035042,
+          0.9326131308975817
+        ],
+        "target_inside_wilson_95ci": true
+      },
+      {
+        "method": "summed",
+        "confidence": 0.95,
+        "threshold": 24.03125,
+        "fidelity": 0.9600399600399601,
+        "mean_region_size": 0.13058746499036678,
+        "fidelity_minus_target": 0.010039960039960105,
+        "wilson_95ci": [
+          0.9460435638037163,
+          0.9705188078178406
+        ],
+        "target_inside_wilson_95ci": true
+      },
+      {
+        "method": "summed",
+        "confidence": 0.99,
+        "threshold": 34.2421875,
+        "fidelity": 0.984015984015984,
+        "mean_region_size": 0.20347212975162593,
+        "fidelity_minus_target": -0.005984015984015989,
+        "wilson_95ci": [
+          0.974193364824477,
+          0.9901377297480406
+        ],
+        "target_inside_wilson_95ci": true
+      }
+    ],
+    "text_quantile_correction_at_99pct": {
+      "old_retained_fraction": 0.49999999999999994,
+      "old_fidelity": 0.9866666666666667,
+      "corrected_retained_fraction": 1.0,
+      "corrected_fidelity": 1.0
+    },
+    "scope": "The guarantee concerns preservation of the black-box model's full-input prediction, not correctness or clinical validity."
+  },
+  "prediction_stage": {
+    "verdict": "material_contributor",
+    "reference_full_accuracy": 0.997002997002997,
+    "high_accuracy_alternative_count": 2,
+    "max_absolute_fixed_mask_fidelity_change": 0.2187812187812188,
+    "mean_absolute_fixed_mask_fidelity_change": 0.1215034965034965,
+    "details": {
+      "design": "Masks are generated once from the reference model's cached attributions and calibration scores, then evaluated unchanged under four predictors trained on the same stretched inputs.",
+      "confidence": 0.95,
+      "method": "scaled",
+      "mask_mean_region_size": {
+        "FastSHAP": 0.16109305235580745,
+        "GradientSHAP": 0.3477516584181125,
+        "Saliency": 0.35384708563120554,
+        "InputXGradient": 0.42787006122066706
+      },
+      "models": [
+        {
+          "predictor": "reference_smoothed_v2",
+          "checkpoint": "outputs\\imagenette_resnet50_stretch\\best.pt",
+          "full_accuracy": 0.997002997002997,
+          "full_prediction_agreement_with_reference": 1.0,
+          "fixed_mask_fidelity": {
+            "FastSHAP": 0.935064935064935,
+            "GradientSHAP": 0.9470529470529471,
+            "Saliency": 0.942057942057942,
+            "InputXGradient": 0.939060939060939
+          },
+          "fidelity_delta_from_reference": {
+            "FastSHAP": 0.0,
+            "GradientSHAP": 0.0,
+            "Saliency": 0.0,
+            "InputXGradient": 0.0
+          }
+        },
+        {
+          "predictor": "no_label_smoothing_v2",
+          "checkpoint": "outputs\\imagenette_resnet50_stretch_nosmooth\\best.pt",
+          "full_accuracy": 0.9920079920079921,
+          "full_prediction_agreement_with_reference": 0.995004995004995,
+          "fixed_mask_fidelity": {
+            "FastSHAP": 0.8911088911088911,
+            "GradientSHAP": 0.9120879120879121,
+            "Saliency": 0.8961038961038961,
+            "InputXGradient": 0.906093906093906
+          },
+          "fidelity_delta_from_reference": {
+            "FastSHAP": -0.04395604395604391,
+            "GradientSHAP": -0.034965034965035,
+            "Saliency": -0.04595404595404595,
+            "InputXGradient": -0.03296703296703296
+          }
+        },
+        {
+          "predictor": "smoothed_v1",
+          "checkpoint": "outputs\\imagenette_resnet50_stretch_v1\\best.pt",
+          "full_accuracy": 0.985014985014985,
+          "full_prediction_agreement_with_reference": 0.988011988011988,
+          "fixed_mask_fidelity": {
+            "FastSHAP": 0.7162837162837162,
+            "GradientSHAP": 0.7422577422577422,
+            "Saliency": 0.7372627372627373,
+            "InputXGradient": 0.7532467532467533
+          },
+          "fidelity_delta_from_reference": {
+            "FastSHAP": -0.2187812187812188,
+            "GradientSHAP": -0.20479520479520485,
+            "Saliency": -0.20479520479520474,
+            "InputXGradient": -0.18581418581418574
+          }
+        },
+        {
+          "predictor": "random_initialization",
+          "checkpoint": "outputs\\imagenette_resnet50_stretch_random\\best.pt",
+          "full_accuracy": 0.7522477522477522,
+          "full_prediction_agreement_with_reference": 0.7542457542457542,
+          "fixed_mask_fidelity": {
+            "FastSHAP": 0.3516483516483517,
+            "GradientSHAP": 0.47652347652347654,
+            "Saliency": 0.4515484515484515,
+            "InputXGradient": 0.4985014985014985
+          },
+          "fidelity_delta_from_reference": {
+            "FastSHAP": -0.5834165834165834,
+            "GradientSHAP": -0.47052947052947053,
+            "Saliency": -0.4905094905094905,
+            "InputXGradient": -0.4405594405594405
+          }
+        }
+      ]
+    }
+  },
+  "explanation_stage": {
+    "verdict": "material_contributor",
+    "max_region_size_range_with_fixed_predictor": 0.369049072265625,
+    "max_fidelity_range_with_fixed_predictor": 0.0234375,
+    "details": {
+      "design": "The predictor, data split, masking baseline, confidence, and conformal implementation are fixed. Only gradient target and RGB channel reduction are changed.",
+      "source": "outputs\\gradient_reduction_screen.json",
+      "calibration_size": 512,
+      "test_size": 256,
+      "confidence": 0.95,
+      "summary": {
+        "saliency": {
+          "pixelwise": {
+            "variant_count": 6,
+            "fidelity_min": 0.94140625,
+            "fidelity_max": 0.96484375,
+            "fidelity_range": 0.0234375,
+            "mean_region_size_min": 0.71815638639489,
+            "mean_region_size_max": 0.7353939134247449,
+            "mean_region_size_range": 0.017237527029854927,
+            "smallest_subset_variant": "saliency_logit_l2",
+            "largest_subset_variant": "saliency_prob_abssum"
+          },
+          "scaled": {
+            "variant_count": 6,
+            "fidelity_min": 0.97265625,
+            "fidelity_max": 0.98046875,
+            "fidelity_range": 0.0078125,
+            "mean_region_size_min": 0.47246450307417887,
+            "mean_region_size_max": 0.49205772244200413,
+            "mean_region_size_range": 0.019593219367825265,
+            "smallest_subset_variant": "saliency_logit_maxabs",
+            "largest_subset_variant": "saliency_prob_abssum"
+          }
+        },
+        "ixg": {
+          "pixelwise": {
+            "variant_count": 8,
+            "fidelity_min": 0.95703125,
+            "fidelity_max": 0.9765625,
+            "fidelity_range": 0.01953125,
+            "mean_region_size_min": 0.6078512230697943,
+            "mean_region_size_max": 0.9769002953354193,
+            "mean_region_size_range": 0.369049072265625,
+            "smallest_subset_variant": "ixg_logit_abssum",
+            "largest_subset_variant": "ixg_prob_signedsum"
+          },
+          "scaled": {
+            "variant_count": 8,
+            "fidelity_min": 0.97265625,
+            "fidelity_max": 0.98828125,
+            "fidelity_range": 0.015625,
+            "mean_region_size_min": 0.4678734759895169,
+            "mean_region_size_max": 0.5861923062071509,
+            "mean_region_size_range": 0.11831883021763401,
+            "smallest_subset_variant": "ixg_logit_l2",
+            "largest_subset_variant": "input_x_gradient"
+          }
+        }
+      }
+    }
+  },
+  "overall": {
+    "paper_reproduction": "not_exact",
+    "cause": "Both predictor choice and explanation construction are large enough to explain the observed gaps; the unavailable paper model and omitted implementation details prevent unique attribution.",
+    "go_no_go": "GO for text/chunk experiments with corrected exact conformal mode; NO-GO for claiming exact paper reproduction or clinical meaning from the current CT-vs-X-ray smoke test."
+  }
+}

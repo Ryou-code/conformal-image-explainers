@@ -1,0 +1,10 @@
+{
+  "method": "captum.KernelShap",
+  "feature_groups": "cached SLIC superpixels",
+  "n_samples": 200,
+  "perturbations_per_eval": 64,
+  "baseline": 0.0,
+  "target": "cached model argmax",
+  "channel_reduction": "sum",
+  "seed": 2025
+}

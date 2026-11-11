@@ -1,0 +1,10 @@
+{
+  "completed": 1001,
+  "correct": 998,
+  "accuracy_so_far": 0.997002997002997,
+  "seconds": 64.9943299293518,
+  "methods": [
+    "saliency",
+    "input_x_gradient"
+  ]
+}

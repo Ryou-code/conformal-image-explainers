@@ -1,0 +1,42 @@
+[
+  {
+    "dataset": "imagenette",
+    "explainer": "ixg_prob_signedsum",
+    "method": "pixelwise",
+    "confidence": 0.95,
+    "alpha": 0.050000000000000044,
+    "threshold": -0.002003192901611327,
+    "fidelity": 0.9400599400599401,
+    "mean_region_size": 0.940689452448062,
+    "region_size_std": 0.0606458591221813,
+    "calibration_size": 2924,
+    "finite_calibration_fraction": 0.9958960328317373,
+    "calibration_seconds": 417.58166098594666,
+    "evaluation_seconds": 12.026076793670654,
+    "rho": 100,
+    "segmentation_name": "segmentations_normalized.npy",
+    "quantile_mode": "paper",
+    "summed_order": "descending",
+    "summed_accumulation": "signed"
+  },
+  {
+    "dataset": "imagenette",
+    "explainer": "ixg_prob_signedsum",
+    "method": "scaled",
+    "confidence": 0.95,
+    "alpha": 0.050000000000000044,
+    "threshold": 1.012980806827546,
+    "fidelity": 0.9400599400599401,
+    "mean_region_size": 0.42583162214061443,
+    "region_size_std": 0.127448305159617,
+    "calibration_size": 2924,
+    "finite_calibration_fraction": 1.0,
+    "calibration_seconds": 457.31812620162964,
+    "evaluation_seconds": 2.0150344371795654,
+    "rho": 100,
+    "segmentation_name": "segmentations_normalized.npy",
+    "quantile_mode": "paper",
+    "summed_order": "descending",
+    "summed_accumulation": "signed"
+  }
+]

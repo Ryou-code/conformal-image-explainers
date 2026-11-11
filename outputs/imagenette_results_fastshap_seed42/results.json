@@ -1,0 +1,22 @@
+[
+  {
+    "dataset": "imagenette",
+    "explainer": "fastshap_original_stretch_seed42",
+    "method": "scaled",
+    "confidence": 0.95,
+    "alpha": 0.050000000000000044,
+    "threshold": 1.9639037370681767,
+    "fidelity": 0.9370629370629371,
+    "mean_region_size": 0.1728121607346735,
+    "region_size_std": 0.061762144040354856,
+    "calibration_size": 2924,
+    "finite_calibration_fraction": 1.0,
+    "calibration_seconds": 285.12403106689453,
+    "evaluation_seconds": 10.859254360198975,
+    "rho": 100,
+    "segmentation_name": "segmentations_normalized.npy",
+    "quantile_mode": "paper",
+    "summed_order": "descending",
+    "summed_accumulation": "signed"
+  }
+]

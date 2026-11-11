@@ -1,0 +1,3 @@
+dataset,explainer,method,confidence,alpha,threshold,fidelity,mean_region_size,region_size_std,calibration_size,finite_calibration_fraction,calibration_seconds,evaluation_seconds,rho,segmentation_name,quantile_mode,summed_order,summed_accumulation
+imagenette,ixg_prob_signedsum,pixelwise,0.95,0.050000000000000044,-0.002003192901611327,0.9400599400599401,0.940689452448062,0.0606458591221813,2924,0.9958960328317373,417.58166098594666,12.026076793670654,100,segmentations_normalized.npy,paper,descending,signed
+imagenette,ixg_prob_signedsum,scaled,0.95,0.050000000000000044,1.012980806827546,0.9400599400599401,0.42583162214061443,0.127448305159617,2924,1.0,457.31812620162964,2.0150344371795654,100,segmentations_normalized.npy,paper,descending,signed

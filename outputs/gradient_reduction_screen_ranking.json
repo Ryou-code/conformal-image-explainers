@@ -1,0 +1,114 @@
+[
+  {
+    "candidate": "ixg_prob_signedsum",
+    "family": "ixg",
+    "joint_mae": 0.06842951837864338,
+    "fidelity_mae": 0.053609375000000015,
+    "size_mae": 0.1225639536332111,
+    "std_mae": 0.029115226502719048
+  },
+  {
+    "candidate": "input_x_gradient",
+    "family": "ixg",
+    "joint_mae": 0.06898256708182711,
+    "fidelity_mae": 0.055562500000000015,
+    "size_mae": 0.12235702576929214,
+    "std_mae": 0.029028175476189196
+  },
+  {
+    "candidate": "ixg_prob_maxabs",
+    "family": "ixg",
+    "joint_mae": 0.07207819604685857,
+    "fidelity_mae": 0.045796875000000015,
+    "size_mae": 0.10842441263004224,
+    "std_mae": 0.062013300510533484
+  },
+  {
+    "candidate": "ixg_logit_abssum",
+    "family": "ixg",
+    "joint_mae": 0.07213750918426261,
+    "fidelity_mae": 0.049703125000000015,
+    "size_mae": 0.11278352169114719,
+    "std_mae": 0.053925880861640615
+  },
+  {
+    "candidate": "ixg_logit_l2",
+    "family": "ixg",
+    "joint_mae": 0.07243436452281447,
+    "fidelity_mae": 0.051656250000000015,
+    "size_mae": 0.11165036197584505,
+    "std_mae": 0.053996481592598386
+  },
+  {
+    "candidate": "ixg_logit_maxabs",
+    "family": "ixg",
+    "joint_mae": 0.07355298535408818,
+    "fidelity_mae": 0.057515625000000015,
+    "size_mae": 0.11043323999521693,
+    "std_mae": 0.052710091067047576
+  },
+  {
+    "candidate": "ixg_prob_abssum",
+    "family": "ixg",
+    "joint_mae": 0.07416659043301575,
+    "fidelity_mae": 0.047750000000000015,
+    "size_mae": 0.11180684241470026,
+    "std_mae": 0.06294292888434697
+  },
+  {
+    "candidate": "ixg_prob_l2",
+    "family": "ixg",
+    "joint_mae": 0.07515186941120605,
+    "fidelity_mae": 0.051656250000000015,
+    "size_mae": 0.11055110635562815,
+    "std_mae": 0.06324825187798998
+  },
+  {
+    "candidate": "saliency",
+    "family": "saliency",
+    "joint_mae": 0.041543986060508555,
+    "fidelity_mae": 0.055843750000000025,
+    "size_mae": 0.027029443546217335,
+    "std_mae": 0.04175876463530832
+  },
+  {
+    "candidate": "saliency_logit_l2",
+    "family": "saliency",
+    "joint_mae": 0.042748883023206154,
+    "fidelity_mae": 0.059750000000000025,
+    "size_mae": 0.022743111435247904,
+    "std_mae": 0.045753537634370546
+  },
+  {
+    "candidate": "saliency_logit_maxabs",
+    "family": "saliency",
+    "joint_mae": 0.04462852591014558,
+    "fidelity_mae": 0.059750000000000025,
+    "size_mae": 0.03033552675831075,
+    "std_mae": 0.043800050972125984
+  },
+  {
+    "candidate": "saliency_prob_maxabs",
+    "family": "saliency",
+    "joint_mae": 0.046099686639681524,
+    "fidelity_mae": 0.055843750000000025,
+    "size_mae": 0.026147417340959767,
+    "std_mae": 0.05630789257808475
+  },
+  {
+    "candidate": "saliency_prob_abssum",
+    "family": "saliency",
+    "joint_mae": 0.047592558403194325,
+    "fidelity_mae": 0.051937500000000025,
+    "size_mae": 0.03722581793337451,
+    "std_mae": 0.05361435727620846
+  },
+  {
+    "candidate": "saliency_prob_l2",
+    "family": "saliency",
+    "joint_mae": 0.04836218984978843,
+    "fidelity_mae": 0.057796875000000025,
+    "size_mae": 0.02974142082370057,
+    "std_mae": 0.057548273725664685
+  }
+]

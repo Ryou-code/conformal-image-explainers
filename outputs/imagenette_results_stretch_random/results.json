@@ -1,0 +1,22 @@
+[
+  {
+    "dataset": "imagenette",
+    "explainer": "saliency",
+    "method": "superpixel",
+    "confidence": 0.95,
+    "alpha": 0.050000000000000044,
+    "threshold": 0.00412382339127362,
+    "fidelity": 0.8661338661338661,
+    "mean_region_size": 0.7631564067310241,
+    "region_size_std": 0.20515612042978212,
+    "calibration_size": 2924,
+    "finite_calibration_fraction": 0.9996580027359782,
+    "calibration_seconds": 353.84784507751465,
+    "evaluation_seconds": 10.28304409980774,
+    "rho": 100,
+    "segmentation_name": "segmentations_normalized.npy",
+    "quantile_mode": "paper",
+    "summed_order": "descending",
+    "summed_accumulation": "signed"
+  }
+]

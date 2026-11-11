@@ -1,0 +1,59 @@
+{
+  "path": "C:\\Users\\qihan\\Documents\\conformal prediction\\outputs\\figure6_comparison\\figure6_paper_vs_stretch.png",
+  "cache_index": 2139,
+  "resize_mode": "stretch",
+  "variants": {
+    "nearest": {
+      "0.85": {
+        "paper_fidelity": 0.91,
+        "test_fidelity": 0.8681318681318682,
+        "test_mean_size": 0.11040077986426838,
+        "figure6_size": 0.12928491709183673
+      },
+      "0.9": {
+        "paper_fidelity": 0.934,
+        "test_fidelity": 0.9000999000999002,
+        "test_mean_size": 0.1280465389202634,
+        "figure6_size": 0.16884566326530612
+      },
+      "0.95": {
+        "paper_fidelity": 0.965,
+        "test_fidelity": 0.935064935064935,
+        "test_mean_size": 0.16109305235580748,
+        "figure6_size": 0.18004623724489796
+      },
+      "0.99": {
+        "paper_fidelity": 0.989,
+        "test_fidelity": 0.987012987012987,
+        "test_mean_size": 0.327361832204785,
+        "figure6_size": 0.31491151147959184
+      }
+    },
+    "bilinear": {
+      "0.85": {
+        "paper_fidelity": 0.91,
+        "test_fidelity": 0.8871128871128872,
+        "test_mean_size": 0.11314906792824522,
+        "figure6_size": 0.12928491709183673
+      },
+      "0.9": {
+        "paper_fidelity": 0.934,
+        "test_fidelity": 0.9090909090909091,
+        "test_mean_size": 0.1295374945526412,
+        "figure6_size": 0.12928491709183673
+      },
+      "0.95": {
+        "paper_fidelity": 0.965,
+        "test_fidelity": 0.949050949050949,
+        "test_mean_size": 0.15926412554282451,
+        "figure6_size": 0.18004623724489796
+      },
+      "0.99": {
+        "paper_fidelity": 0.989,
+        "test_fidelity": 0.981018981018981,
+        "test_mean_size": 0.2851245932001672,
+        "figure6_size": 0.18004623724489796
+      }
+    }
+  }
+}
