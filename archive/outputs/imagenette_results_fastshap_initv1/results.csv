@@ -1,2 +1,0 @@
-dataset,explainer,method,confidence,alpha,threshold,fidelity,mean_region_size,region_size_std,calibration_size,finite_calibration_fraction,calibration_seconds,evaluation_seconds,rho,segmentation_name,quantile_mode,summed_order,summed_accumulation
-imagenette,fastshap_original_stretch_initv1,scaled,0.95,0.050000000000000044,1.9272399127483368,0.9430569430569431,0.1846298233016983,0.07258066335170374,2924,1.0,285.45701241493225,11.224802494049072,100,segmentations_normalized.npy,paper,descending,signed

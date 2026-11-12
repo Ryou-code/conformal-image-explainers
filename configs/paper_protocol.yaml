@@ -38,12 +38,7 @@ explainers:
   - InputXGradient
 
 datasets:
-  animals10: {classes: 10, total: 26179, train: 19895, val: 1048, test: 3900, calibration: 1336}
-  cards: {classes: 53, total: 8154, train: 6099, val: 265, test: 265, calibration: 1525}
-  dogs_vs_cats: {classes: 2, total: 37500, train: 23500, val: 1500, test: 9312, calibration: 3188}
   imagenette: {classes: 10, total: 13394, train: 8522, val: 947, test: 1001, calibration: 2924}
-  flowers102: {classes: 102, total: 8189, train: 1020, val: 1020, test: 4581, calibration: 1568}
-  oxford_iiit_pet: {classes: 37, total: 7349, train: 3312, val: 368, test: 2733, calibration: 936}
 
 reporting:
   fidelity: masked_prediction_equals_full_image_prediction

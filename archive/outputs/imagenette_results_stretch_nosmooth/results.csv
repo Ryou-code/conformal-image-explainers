@@ -1,2 +1,0 @@
-dataset,explainer,method,confidence,alpha,threshold,fidelity,mean_region_size,region_size_std,calibration_size,finite_calibration_fraction,calibration_seconds,evaluation_seconds,rho,segmentation_name,quantile_mode,summed_order,summed_accumulation
-imagenette,saliency,superpixel,0.95,0.050000000000000044,0.0796707153320313,0.964035964035964,0.48144792070174725,0.2316923940103561,2924,1.0,359.29164266586304,10.947861433029175,100,segmentations_normalized.npy,paper,descending,signed

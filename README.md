@@ -1,11 +1,11 @@
 # Imagenette conformal image explainers
 
-Independent reproduction of *Learning Conformal Explainers for Image Classifiers*. Exact paper numbers have **not** been reproduced. The active workflow below uses the final **stretch ResNet50** and computes **Saliency / Input×Gradient**. Earlier crop runs and exploratory experiments are in [archive](archive/README.md).
+Independent reproduction of *Learning Conformal Explainers for Image Classifiers*. Exact paper numbers have **not** been reproduced. The active workflow below uses the final **stretch ResNet50** and computes **Saliency / Input×Gradient**. Historical experiments and duplicate implementations have been removed from the current tree; they remain only in Git history.
 
 ## Start here: model and data
 
 1. Download `imagenette-stretch-model-v1.zip` from the private [model Release](https://github.com/Ryou-code/conformal-image-explainers/releases/tag/imagenette-stretch-model-v1). Repository collaborators must sign in to download it.
-2. Extract `best.pt` to `outputs/imagenette_resnet50_stretch/best.pt`. The ZIP also includes the matching split, normalization statistics, configuration and SHA256 checksums. The split and statistics already in this repository are identical to those in the bundle. The repository config has portable paths; the checkpoint and original bundled config retain historical paths as provenance.
+2. Extract `best.pt` to `outputs/imagenette_resnet50_stretch/best.pt`. The ZIP also includes the matching split, normalization statistics, configuration and SHA256 checksums. The split and statistics already in this repository are identical to those in the bundle. Both standalone configs use portable paths. The binary checkpoint is unchanged; its embedded historical path strings are metadata and are not used to locate input files.
 3. Obtain Imagenette **320px**, with `imagenette2-320` inside your data directory. From Python, if it is not already downloaded:
 
 ```python
@@ -39,22 +39,40 @@ python scripts/cache_normalized_segmentations.py --cache-dir outputs/imagenette_
 python scripts/run_cached_conformal_experiments.py --cache-dir outputs/imagenette_cache_stretch_recomputed --checkpoint outputs/imagenette_resnet50_stretch/best.pt --output-dir outputs/imagenette_results_stretch_recomputed --explainers saliency input_x_gradient --segmentation-name segmentations_normalized.npy --quantile-mode paper
 ```
 
-The evaluation covers Pixelwise, Super-Pixels, Scaled and Summed at 85/90/95/99%. Masked pixels are set to normalized zero (the training RGB mean when displayed). `paper` quantiles and signed descending Summed accumulation reproduce the recorded protocol; they are not a claim of universal prediction-preservation guarantees. Do not interpret `--quantile-mode exact` alone as a solution to non-monotone prediction paths; see the archived reproduction notes.
+The evaluation covers Pixelwise, Super-Pixels, Scaled and Summed at 85/90/95/99%. Masked pixels are set to normalized zero (the training RGB mean when displayed). `paper` quantiles and signed descending Summed accumulation reproduce the recorded protocol; they are not a claim of universal prediction-preservation guarantees. Do not interpret `--quantile-mode exact` alone as a solution to non-monotone prediction paths; the classifier prediction can change non-monotonically when pixels are added.
 
 ## Where everything lives
 
 | Location | Purpose |
 |---|---|
 | `src/conformal_explainer/` | Core methods and model helpers |
-| `scripts/` | Three active attribution/calibration/evaluation entry points |
+| `scripts/` | Attribution, calibration, classifier/FastSHAP training and result summarization |
 | `outputs/imagenette_resnet50_stretch/` | Portable model config and model download instructions |
 | `outputs/imagenette_split.json` | Exact shared sample indices and class mapping |
 | `outputs/imagenette_stats_stretch.json` | Matching normalization statistics |
 | `outputs/imagenette_results_stretch/` | Frozen reference results, including all five explainers |
 | `configs/paper_protocol.yaml` | Recorded paper protocol, including datasets not reproduced here |
-| `third_party/` | Upstream FastSHAP sources/licenses, retained for historical extended experiments |
-| `archive/` | Earlier models' metadata, crop runs, sweeps, training scripts and historical notes |
+| `third_party/` | Only upstream FastSHAP sampling utilities required by the two FastSHAP trainers, with license |
 
 The active two-explainer commands do not regenerate the full five-explainer table. Additional explainer checkpoints and attribution caches are not included in the Release. Frozen results are never the default output destination.
 
 See the [95% reference comparison](outputs/imagenette_results_stretch/paper_comparison_0.95.md). Recorded stretch classifier test accuracy: 0.997003. FastSHAP explanation sizes remain substantially different from the paper. Historical tests were removed before this export; no training or full experimental rerun was performed during repository cleanup.
+
+## Remaining three explainers: complete pipeline
+
+Run the initial Saliency/Input×Gradient caching and normalized SLIC steps above first. Then:
+
+```powershell
+python scripts/cache_gradient_shap.py
+python scripts/cache_kernel_shap.py
+python scripts/train_fastshap_surrogate_imagenette.py --surrogate-style original --batch-size 32 --output-dir outputs/fastshap_surrogate_stretch_retrained
+python scripts/train_fastshap_original_imagenette.py --surrogate-checkpoint outputs/fastshap_surrogate_stretch_retrained/best.pt --output-dir outputs/fastshap_stretch_retrained
+python scripts/cache_fastshap_original.py --checkpoint outputs/fastshap_stretch_retrained/best.pt
+python scripts/run_cached_conformal_experiments.py --explainers saliency input_x_gradient gradient_shap_captum_default_stretch kernel_shap_elements_n25_stretch fastshap_original_stretch
+```
+
+FastSHAP requires training its surrogate and explainer: the Release contains only the ResNet50 classifier. Retraining is not claimed to reproduce the original FastSHAP checkpoint exactly. GradientSHAP defaults to zero baseline, 5 samples and zero noise. KernelSHAP defaults to raw RGB elements, 25 coalition samples and the Captum/sklearn solver; this underdetermined setup is retained to match the reference protocol, not as a recommendation for robust attribution.
+
+Optional classifier retraining: `python scripts/train_imagenette.py`. It uses stretch and the saved normalization statistics and split, and writes to a separate retrained directory. For matching existing results, use the released classifier instead. `scripts/summarize_imagenette_results.py --help` exposes result-table summarization arguments.
+
+No datasets, cached arrays, old experiment branches, clinical data, or alternative pretrained classifiers are included in the current source tree. Training and visualization from historical investigations are not part of this delivery.
