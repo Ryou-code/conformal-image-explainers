@@ -98,7 +98,7 @@ def main() -> None:
     if not args.stats_file.exists():
         raise FileNotFoundError(
             f"training-set statistics not found: {args.stats_file}; "
-            "run scripts/compute_imagenette_stats.py first"
+            "restore outputs/imagenette_stats_stretch.json from the repository"
         )
     statistics = json.loads(args.stats_file.read_text(encoding="utf-8"))
     mean = statistics["mean"]

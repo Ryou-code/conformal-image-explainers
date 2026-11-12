@@ -1,6 +1,6 @@
 """Cache normalized images, SLIC maps, predictions, and attribution maps.
 
-The cache uses .npy memmaps and a progress file so a long GradientSHAP run can
+The cache uses .npy memmaps and a progress file so a long attribution run can
 be resumed without redoing completed batches.
 """
 
@@ -25,7 +25,6 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from conformal_explainer.experiment.imagenette import ImagenetteProtocol
 from conformal_explainer.segmentation import slic_segmentations
-from conformal_explainer.torch_utils import gradient_shap
 
 
 def load_model(checkpoint_path: Path, device: torch.device):
@@ -67,13 +66,11 @@ def main() -> None:
     parser.add_argument(
         "--methods",
         nargs="+",
-        choices=["saliency", "input_x_gradient", "gradient_shap"],
+        choices=["saliency", "input_x_gradient"],
         default=["saliency", "input_x_gradient"],
     )
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--workers", type=int, default=0)
-    parser.add_argument("--gradient-shap-samples", type=int, default=16)
-    parser.add_argument("--gradient-shap-noise", type=float, default=0.09)
     parser.add_argument("--seed", type=int, default=2025)
     parser.add_argument("--limit", type=int, default=0, help="Debug limit per split; 0 means full split")
     args = parser.parse_args()
@@ -154,19 +151,6 @@ def main() -> None:
             saliency_map = input_x_gradient_map = None
             if {"saliency", "input_x_gradient"} & set(args.methods):
                 saliency_map, input_x_gradient_map = attribution_pair(model, inputs, predictions)
-            gradient_shap_map = None
-            if "gradient_shap" in args.methods:
-                generator = torch.Generator(device=device).manual_seed(args.seed + batch_index)
-                gradient_shap_map = gradient_shap(
-                    model,
-                    inputs,
-                    predictions,
-                    baseline=0.0,
-                    n_samples=args.gradient_shap_samples,
-                    noise_std=args.gradient_shap_noise,
-                    generator=generator,
-                )
-
             stop = batch_start + len(images)
             normalized = images.numpy()
             display = np.clip(
@@ -180,8 +164,6 @@ def main() -> None:
                 attribution_caches["saliency"][batch_start:stop] = saliency_map.cpu().numpy()
             if input_x_gradient_map is not None and "input_x_gradient" in attribution_caches:
                 attribution_caches["input_x_gradient"][batch_start:stop] = input_x_gradient_map.cpu().numpy()
-            if gradient_shap_map is not None:
-                attribution_caches["gradient_shap"][batch_start:stop] = gradient_shap_map.cpu().numpy()
             correct += int((predictions == labels_gpu).sum())
             seen += len(images)
             for array in [images_cache, segments_cache, labels_cache, predictions_cache, *attribution_caches.values()]:
@@ -202,8 +184,6 @@ def main() -> None:
             "accuracy": correct / n,
             "checkpoint": str(args.checkpoint),
             "methods": args.methods,
-            "gradient_shap_samples": args.gradient_shap_samples,
-            "gradient_shap_noise": args.gradient_shap_noise,
             "resize_mode": config.get("resize_mode", "crop"),
             "slic": {"n_segments": 50, "compactness": 10, "sigma": 1, "start_label": 1},
             "normalization_mean": mean.tolist(),

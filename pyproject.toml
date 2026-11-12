@@ -15,8 +15,10 @@ dependencies = [
 
 [project.optional-dependencies]
 torch = ["torch>=2.1", "torchvision>=0.16"]
-explainers = ["torch>=2.1", "torchvision>=0.16", "captum>=0.8"]
-plots = ["matplotlib>=3.7", "pandas>=2.0"]
+explainers = ["torch>=2.1", "torchvision>=0.16", "captum>=0.8", "scikit-learn>=1.5"]
+
+# Empty compatibility extra for the original model bundle install command.
+plots = []
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -15,3 +15,7 @@ tmp/
 # Locally regenerated artifacts
 outputs/*_recomputed/
 *.zip
+
+downloads/
+verification/
+outputs/*_retrained/
