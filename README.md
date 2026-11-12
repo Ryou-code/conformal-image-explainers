@@ -1,30 +1,60 @@
-# Conformal Image Explainers — Imagenette reproduction
+# Imagenette conformal image explainers
 
-Independent reproduction of Learning Conformal Explainers for Image Classifiers (arXiv:2509.21209). This is not the authors' implementation, and exact paper numbers have not been reproduced.
+Independent reproduction of *Learning Conformal Explainers for Image Classifiers*. Exact paper numbers have **not** been reproduced. The active workflow below uses the final **stretch ResNet50** and computes **Saliency / Input×Gradient**. Earlier crop runs and exploratory experiments are in [archive](archive/README.md).
 
-## Setup
+## Start here: model and data
 
-Requires Python 3.10 or newer. Run commands from this repository root:
+1. Download `imagenette-stretch-model-v1.zip` from the private [model Release](https://github.com/Ryou-code/conformal-image-explainers/releases/tag/imagenette-stretch-model-v1). Repository collaborators must sign in to download it.
+2. Extract `best.pt` to `outputs/imagenette_resnet50_stretch/best.pt`. The ZIP also includes the matching split, normalization statistics, configuration and SHA256 checksums. The split and statistics already in this repository are identical to those in the bundle. The repository config has portable paths; the checkpoint and original bundled config retain historical paths as provenance.
+3. Obtain Imagenette **320px**, with `imagenette2-320` inside your data directory. From Python, if it is not already downloaded:
+
+```python
+from torchvision.datasets import Imagenette
+Imagenette('data', split='train', size='320px', download=True)
+```
+
+Do not regenerate the split: use [outputs/imagenette_split.json](outputs/imagenette_split.json). Training/validation indices refer to torchvision's official train split (8522/947 images); calibration/test indices refer to its official val split (2924/1001). Preserve the dataset ordering. Split seed: 2025.
+
+## Install and compute explanations
+
+Run from the repository root with Python 3.10+ and CUDA-enabled PyTorch. The scripts require a CUDA GPU. The original environment used torch 2.9.0+cu128; this repository does not provide a fully locked environment.
 
 ```powershell
 python -m pip install -e ".[torch,explainers,plots]"
-python scripts/prepare_imagenette.py --help
-python scripts/train_imagenette.py --help
-python scripts/run_cached_conformal_experiments.py --help
+python scripts/cache_imagenette_attributions.py --data-root data --checkpoint outputs/imagenette_resnet50_stretch/best.pt --split-file outputs/imagenette_split.json --output-dir outputs/imagenette_cache_stretch_recomputed --methods saliency input_x_gradient
 ```
 
-## Contents
+This loads the checkpoint in evaluation mode, reads preprocessing from its config, and processes calibration and test images. Change `--data-root` to your own directory if needed. Use a fresh output directory for a different model/configuration: existing progress files are resumed.
 
-- `src/`: conformal image explanation and calibration implementation.
-- `scripts/`: data preparation, training, attribution, evaluation and plotting.
-- `configs/`: recorded paper protocol.
-- `outputs/`: small result tables, JSON records and selected figures.
-- `third_party/`: retained FastSHAP source and upstream license files.
-- `REPRODUCTION_NOTES.md`: assumptions and unresolved interpretation issues.
-- `EXPERIMENT_LOG.md`: historical experiment log; references to removed tests or old text experiments are historical only.
+**Preprocessing:** resize the whole image to 224×224, no CenterCrop; normalize using the checkpoint's training-set RGB mean/std (not ImageNet defaults). Mean ≈ [0.462506, 0.457962, 0.430243], std ≈ [0.280637, 0.277109, 0.299749].
 
-## Current results
+**Attributions:** target the original-image predicted class logit. Saliency sums absolute gradients across RGB channels. Input×Gradient sums normalized input times gradient across RGB channels, retaining the sign. `best.pt` is a checkpoint dictionary; weights are in `checkpoint['model']`, configuration in `checkpoint['config']`.
 
-See `outputs/imagenette_results_stretch/paper_comparison_0.95.md` for the 95% comparison and `outputs/conformal_ablation_decision/fixed_path_quantiles.json` for the later quantile ablation. Super-Pixels fidelity is close to the paper; FastSHAP region sizes, especially Summed, remain substantially different.
+## Optional: run conformal evaluation
 
-This export excludes datasets, checkpoints, attribution arrays, temporary files, and clinical data. Result records may reference excluded local artifacts; regenerate those before rerunning cached evaluations. No training or tests were rerun for this export.
+The first script produces display-space SLIC maps. The retained paper protocol instead uses normalized-image SLIC, so run this additional step before evaluation:
+
+```powershell
+python scripts/cache_normalized_segmentations.py --cache-dir outputs/imagenette_cache_stretch_recomputed
+python scripts/run_cached_conformal_experiments.py --cache-dir outputs/imagenette_cache_stretch_recomputed --checkpoint outputs/imagenette_resnet50_stretch/best.pt --output-dir outputs/imagenette_results_stretch_recomputed --explainers saliency input_x_gradient --segmentation-name segmentations_normalized.npy --quantile-mode paper
+```
+
+The evaluation covers Pixelwise, Super-Pixels, Scaled and Summed at 85/90/95/99%. Masked pixels are set to normalized zero (the training RGB mean when displayed). `paper` quantiles and signed descending Summed accumulation reproduce the recorded protocol; they are not a claim of universal prediction-preservation guarantees. Do not interpret `--quantile-mode exact` alone as a solution to non-monotone prediction paths; see the archived reproduction notes.
+
+## Where everything lives
+
+| Location | Purpose |
+|---|---|
+| `src/conformal_explainer/` | Core methods and model helpers |
+| `scripts/` | Three active attribution/calibration/evaluation entry points |
+| `outputs/imagenette_resnet50_stretch/` | Portable model config and model download instructions |
+| `outputs/imagenette_split.json` | Exact shared sample indices and class mapping |
+| `outputs/imagenette_stats_stretch.json` | Matching normalization statistics |
+| `outputs/imagenette_results_stretch/` | Frozen reference results, including all five explainers |
+| `configs/paper_protocol.yaml` | Recorded paper protocol, including datasets not reproduced here |
+| `third_party/` | Upstream FastSHAP sources/licenses, retained for historical extended experiments |
+| `archive/` | Earlier models' metadata, crop runs, sweeps, training scripts and historical notes |
+
+The active two-explainer commands do not regenerate the full five-explainer table. Additional explainer checkpoints and attribution caches are not included in the Release. Frozen results are never the default output destination.
+
+See the [95% reference comparison](outputs/imagenette_results_stretch/paper_comparison_0.95.md). Recorded stretch classifier test accuracy: 0.997003. FastSHAP explanation sizes remain substantially different from the paper. Historical tests were removed before this export; no training or full experimental rerun was performed during repository cleanup.

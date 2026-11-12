@@ -12,3 +12,6 @@ tmp/
 *.npy
 *.npz
 *.log
+# Locally regenerated artifacts
+outputs/*_recomputed/
+*.zip

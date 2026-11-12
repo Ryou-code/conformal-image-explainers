@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cache-dir", type=Path, default=ROOT / "outputs" / "imagenette_cache")
+    parser.add_argument("--cache-dir", type=Path, default=ROOT / "outputs" / "imagenette_cache_stretch_recomputed")
     parser.add_argument("--splits", nargs="+", choices=["calibration", "test"], default=["calibration", "test"])
     parser.add_argument("--output-name", default="segmentations_normalized.npy")
     parser.add_argument("--n-segments", type=int, default=50)

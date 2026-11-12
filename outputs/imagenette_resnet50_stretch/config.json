@@ -1,8 +1,8 @@
 {
-  "data_root": "C:\\Users\\qihan\\Documents\\conformal prediction\\data",
-  "split_file": "C:\\Users\\qihan\\Documents\\conformal prediction\\outputs\\imagenette_split.json",
-  "output_dir": "outputs\\imagenette_resnet50_stretch",
-  "stats_file": "outputs\\imagenette_stats_stretch.json",
+  "data_root": "data",
+  "split_file": "outputs/imagenette_split.json",
+  "output_dir": "outputs/imagenette_resnet50_stretch",
+  "stats_file": "outputs/imagenette_stats_stretch.json",
   "epochs": 30,
   "batch_size": 128,
   "workers": 2,

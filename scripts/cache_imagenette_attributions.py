@@ -60,15 +60,15 @@ def main() -> None:
     parser.add_argument("--data-root", type=Path, default=ROOT / "data")
     parser.add_argument("--split-file", type=Path, default=ROOT / "outputs" / "imagenette_split.json")
     parser.add_argument(
-        "--checkpoint", type=Path, default=ROOT / "outputs" / "imagenette_resnet50" / "best.pt"
+        "--checkpoint", type=Path, default=ROOT / "outputs" / "imagenette_resnet50_stretch" / "best.pt"
     )
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs" / "imagenette_cache")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs" / "imagenette_cache_stretch_recomputed")
     parser.add_argument("--splits", nargs="+", choices=["calibration", "test"], default=["calibration", "test"])
     parser.add_argument(
         "--methods",
         nargs="+",
         choices=["saliency", "input_x_gradient", "gradient_shap"],
-        default=["saliency", "input_x_gradient", "gradient_shap"],
+        default=["saliency", "input_x_gradient"],
     )
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--workers", type=int, default=0)

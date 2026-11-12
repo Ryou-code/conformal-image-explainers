@@ -66,14 +66,14 @@ def write_results(rows: list[dict], json_path: Path, csv_path: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cache-dir", type=Path, default=ROOT / "outputs" / "imagenette_cache")
+    parser.add_argument("--cache-dir", type=Path, default=ROOT / "outputs" / "imagenette_cache_stretch_recomputed")
     parser.add_argument(
-        "--checkpoint", type=Path, default=ROOT / "outputs" / "imagenette_resnet50" / "best.pt"
+        "--checkpoint", type=Path, default=ROOT / "outputs" / "imagenette_resnet50_stretch" / "best.pt"
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=ROOT / "outputs" / "imagenette_results_protocol_ablation",
+        default=ROOT / "outputs" / "imagenette_results_stretch_recomputed",
     )
     parser.add_argument(
         "--explainers",
@@ -81,8 +81,6 @@ def main() -> None:
         default=[
             "saliency",
             "input_x_gradient",
-            "gradient_shap_captum_default",
-            "kernel_shap_elements_n25",
         ],
     )
     parser.add_argument(
