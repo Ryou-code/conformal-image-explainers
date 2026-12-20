@@ -1,0 +1,6 @@
+videos/
+runs/
+*.bin
+*.webm
+*.safetensors
+*.partial

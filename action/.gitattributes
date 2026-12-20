@@ -1,0 +1,3 @@
+config.json text eol=lf
+preprocessor_config.json text eol=lf
+official/*.csv text eol=crlf

@@ -1,0 +1,7 @@
+label,action,pool,dev,cal,test,pilot
+5,Closing something,228,5,22,40,2
+46,Opening something,332,14,44,43,2
+93,Pushing something from left to right,250,5,34,39,2
+94,Pushing something from right to left,236,16,27,32,2
+106,Putting something into something,292,5,48,43,2
+148,Taking something out of something,239,15,25,43,2

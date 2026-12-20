@@ -1,5 +1,7 @@
 # Imagenette conformal image explainers
 
+The [video action explanation experiment](action/README.md) has its own setup and reproduction commands. The instructions below cover the Imagenette workflow.
+
 Independent reproduction of *Learning Conformal Explainers for Image Classifiers*. Exact paper numbers have **not** been reproduced. The active workflow below uses the final **stretch ResNet50** and computes **Saliency / Input×Gradient**. Historical experiments and duplicate implementations have been removed from the current tree; they remain only in Git history.
 
 ## 1. Install first (PowerShell, NVIDIA GPU)
