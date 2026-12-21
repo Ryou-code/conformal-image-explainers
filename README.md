@@ -1,6 +1,6 @@
 # Imagenette conformal image explainers
 
-The [video action explanation experiment](action/README.md) has its own setup and reproduction commands. The instructions below cover the Imagenette workflow.
+The [video reproduction guide](video-conformal-explanations/README.md) covers the final Within-bin video experiments in the report, including the 95% and 96% policies and matched controls. The [earlier block-based video protocol](action/README.md) is also available. The instructions below cover the Imagenette workflow.
 
 Independent reproduction of *Learning Conformal Explainers for Image Classifiers*. Exact paper numbers have **not** been reproduced. The active workflow below uses the final **stretch ResNet50** and computes **Saliency / Input×Gradient**. Historical experiments and duplicate implementations have been removed from the current tree; they remain only in Git history.
 
@@ -18,7 +18,7 @@ The commands below assume this virtual environment is active. If PowerShell prev
 
 ## Start here: model and data
 
-1. Download `imagenette-stretch-model-v1.zip` from the private [model Release](https://github.com/Ryou-code/conformal-image-explainers/releases/tag/imagenette-stretch-model-v1). Repository collaborators must sign in to download it.
+1. Download `imagenette-stretch-model-v1.zip` from the [model Release](https://github.com/Ryou-code/conformal-image-explainers/releases/tag/imagenette-stretch-model-v1).
 2. Extract `best.pt` to `outputs/imagenette_resnet50_stretch/best.pt`. The ZIP also includes the matching split, normalization statistics, configuration and SHA256 checksums. The split and statistics already in this repository are identical to those in the bundle. Both standalone configs use portable paths. The binary checkpoint is unchanged; its embedded historical path strings are metadata and are not used to locate input files.
 3. Obtain Imagenette **320px**, with `imagenette2-320` inside your data directory. From Python, if it is not already downloaded:
 

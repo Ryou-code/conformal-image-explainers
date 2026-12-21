@@ -1,0 +1,10 @@
+{
+  "validation": 24777,
+  "pool": 1577,
+  "seed": 2026,
+  "grouping": "ID only. Media review pending.",
+  "split_sha256": "eece9cc5e30f2b7f318923ec8ab7730f1be375aea9e72ca95d29d0269f06bc21",
+  "model_config_sha256": "b2bce2d7ce9840fd92d4a9f677d823f6116ce67f4de655a553c5b355a5dad34e",
+  "validation_sha256": "241aa6b0e7abed86b3aa8c5efd2fa409278d4c436ec3272b1cbc159213defcee",
+  "groups_sha256": null
+}
